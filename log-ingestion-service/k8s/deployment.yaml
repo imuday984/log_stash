@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingestion-service-deployment
+spec:
+  replicas: 1 # Team mein 1 hi player
+  selector:
+    matchLabels:
+      app: ingestion-service
+  template:
+    metadata:
+      labels:
+        app: ingestion-service # Player ki T-shirt pe 'ingestion-service' likh do
+    spec:
+      containers:
+        - name: ingestion-service-container
+          image: ingestion-service:v1 # Jersey ka naam
+          imagePullPolicy: IfNotPresent # Internet pe jersey mat dhoondh, dressing room mein hi hai
+          ports:
+            - containerPort: 3001 # Player 3001 number ke gate pe practice karega

@@ -1,0 +1,19 @@
+services:
+  elasticsearch:
+    image: elasticsearch:8.5.1
+    container_name: elasticsearch
+    ports:
+      - "9200:9200"
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      # Yeh nayi line memory ko aukaat mein rakhegi
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m" 
+
+  log-server:
+    build: ./log-server
+    container_name: log_server
+    ports:
+      - "4000:4000"
+    depends_on:
+      - elasticsearch

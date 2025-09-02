@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ingestion-service-service
+spec:
+  type: NodePort # Ek special gate jo Minikube pe aaram se chalta hai
+  selector:
+    app: ingestion-service # Yeh gate uss player ko connect karo jiski T-shirt pe 'ingestion-service' likha hai
+  ports:
+    - port: 3001 # Gate ka number
+      targetPort: 3001 # Player ka practice gate
